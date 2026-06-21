@@ -1,0 +1,34 @@
+name: Wellness Tourism Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r src/requirements.txt
+
+      - name: Verify files
+        run: |
+          ls -R
+
+      - name: Check Streamlit app
+        run: |
+          python -m py_compile src/streamlit_app.py
+
+      - name: Complete
+        run: echo "Pipeline executed successfully"
